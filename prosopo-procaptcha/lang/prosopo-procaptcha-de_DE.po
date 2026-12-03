@@ -21,8 +21,8 @@ msgstr "Prosopo Procaptcha"
 
 #. Description of the plugin
 #: prosopo-procaptcha.php
-msgid "Free, GDPR-compliant CAPTCHA that stops spam bots on WordPress core forms and 21 form plugins, page builders and themes. No cookies."
-msgstr "Kostenloses, DSGVO-konformes CAPTCHA gegen Spam-Bots für die WordPress-Kernformulare und 21 Formular-Plugins, Page-Builder und Themes. Ohne Cookies."
+msgid "Free, GDPR-compliant CAPTCHA that stops spam bots on WordPress core forms and 22 form plugins, page builders and themes. No cookies."
+msgstr "Kostenloses, DSGVO-konformes CAPTCHA gegen Spam-Bots für die WordPress-Kernformulare und 22 Formular-Plugins, Page-Builder und Themes. Ohne Cookies."
 
 #. Author of the plugin
 #: prosopo-procaptcha.php

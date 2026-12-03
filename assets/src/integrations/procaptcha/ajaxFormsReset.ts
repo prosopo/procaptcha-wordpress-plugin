@@ -1,4 +1,8 @@
 import { WIDGET_EVENTS } from "#integrations/procaptcha/widgetEvents.js";
+import {
+	SUBMIT_ACTIONS as CONVERT_PRO_SUBMIT_ACTIONS,
+	getConvertProForms,
+} from "#integrations/plugins/convert-pro/convertProForms.js";
 
 /**
  * Tokens can be verified only once, so forms that submit without a page reload
@@ -59,6 +63,13 @@ const getFormByHiddenInput = (name: string, value: string): Element | null => {
  */
 const resetAfterAjaxRequest = (fields: URLSearchParams | FormData): void => {
 	const action = getFieldString(fields, "action");
+
+	if (CONVERT_PRO_SUBMIT_ACTIONS.includes(action)) {
+		getConvertProForms(getFieldString(fields, "style_id")).forEach(
+			requestReset,
+		);
+		return;
+	}
 
 	switch (action) {
 		case "elementor_pro_forms_send_form":

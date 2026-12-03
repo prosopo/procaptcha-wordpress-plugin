@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Prosopo Procaptcha
- * Description: Free, GDPR-compliant CAPTCHA that stops spam bots on WordPress core forms and 21 form plugins, page builders and themes. No cookies.
- * Version: 1.25.0
+ * Description: Free, GDPR-compliant CAPTCHA that stops spam bots on WordPress core forms and 22 form plugins, page builders and themes. No cookies.
+ * Version: 1.26.0
  * Author: Prosopo Team
  * Author URI: https://prosopo.io/
  * License: GPLv2 or later

@@ -5,6 +5,7 @@ import FormIntegrationComponent from "#integrations/procaptcha/formIntegrationCo
 import WidgetIntegrationComponent from "#integrations/procaptcha/widgetIntegrationComponent.js";
 import { resetWidgetsAfterAjaxSubmissions } from "#integrations/procaptcha/ajaxFormsReset.js";
 import { addTokenToUserRegistrationAjaxLogin } from "#integrations/plugins/user-registration/userRegistrationAjaxLogin.js";
+import { showConvertProCaptchaErrors } from "#integrations/plugins/convert-pro/convertProForms.js";
 
 const integrationConnector = createIntegrationConnector();
 
@@ -44,4 +45,5 @@ resetWidgetsAfterAjaxSubmissions();
 
 if ("function" === typeof window.jQuery) {
 	addTokenToUserRegistrationAjaxLogin(window.jQuery);
+	showConvertProCaptchaErrors(window.jQuery);
 }

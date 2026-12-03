@@ -1,7 +1,6 @@
 {
 	"plugins": [
 		"contact-form-7@6.1.4",
-		"convertpro",
 		"everest-forms",
 		"fluentform",
 		"formidable",

@@ -13,6 +13,7 @@ use Io\Prosopo\Procaptcha\Integrations\Plugins\BBPress\BBPress;
 use Io\Prosopo\Procaptcha\Integrations\Plugins\Beaver_Builder\Beaver_Builder;
 use Io\Prosopo\Procaptcha\Integrations\Plugins\Blocksy\Blocksy;
 use Io\Prosopo\Procaptcha\Integrations\Plugins\Bricks\Bricks;
+use Io\Prosopo\Procaptcha\Integrations\Plugins\Convert_Pro\Convert_Pro;
 use Io\Prosopo\Procaptcha\Integrations\Plugins\Divi\Divi;
 use Io\Prosopo\Procaptcha\Integrations\Plugins\Elementor_Pro\Elementor_Pro;
 use Io\Prosopo\Procaptcha\Integrations\Plugins\Everest_Forms\Everest_Forms;
@@ -257,6 +258,7 @@ final class Procaptcha_Plugin {
 			new Divi( $this->widget, $this->account_form_settings ),
 			new Bricks( $this->widget ),
 			new Blocksy( $this->widget ),
+			new Convert_Pro( $this->widget ),
 		);
 	}
 }

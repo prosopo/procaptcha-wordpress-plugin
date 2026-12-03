@@ -118,6 +118,7 @@ While only the items above are tested, overall, the Procaptcha plugin supports a
 7. [Divi](https://www.elegantthemes.com/gallery/divi/) - Contact Form module: enable the built-in `Use Basic Captcha` option of the target module, and Procaptcha replaces the Divi arithmetic captcha; Login module: Procaptcha plugin settings->Core forms.
 8. [Bricks](https://bricksbuilder.io/) (2.0+) - Form element: add a `Hidden` field with the `prosopo_procaptcha` label.
 9. [Blocksy](https://creativethemes.com/blocksy/) - Newsletter subscribe block and shortcode: enabled automatically.
+10. [Convert Pro](https://docs.prosopo.io/en/wordpress-plugin/convert-pro/) - Forms in all designs (inline, pop-up, slide-in and the rest): enabled automatically. To place the captcha within a design, add an HTML element with `<div class="prosopo-procaptcha-convert-pro">Procaptcha</div>`; otherwise it's shown next to the design.
 
 **Built-In Integrations**:
 

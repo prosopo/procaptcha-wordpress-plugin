@@ -6,8 +6,13 @@ import { FormTest, Role } from "@support/form-test";
  * The page needs an inline design ([cp_popup display="inline"] shortcode) and a modal pop-up design
  * that isn't opened automatically (the test opens it), each with a required email field,
  * a submit button and no mailer connected.
+ * The inline design also has an HTML element with the placeholder,
+ * <div class="prosopo-procaptcha-convert-pro">Procaptcha</div>, the modal doesn't.
  */
 class ConvertProForm extends FormTest {
+	// Whether the design places the widget with the placeholder, or leaves it to the plugin.
+	protected isWidgetPlaced: boolean = true;
+
 	protected defineSettings() {
 		super.defineSettings();
 
@@ -34,7 +39,29 @@ class ConvertProForm extends FormTest {
 	protected testFormWithCaptcha(role: string): void {
 		super.testFormWithCaptcha(role);
 
+		this.testWidgetPlacement();
 		this.testWidgetIsResetAfterFailedSubmission();
+	}
+
+	protected testWidgetPlacement(): void {
+		it("testWidgetPlacement", () => {
+			this.visitTargetPage();
+
+			cy.get(
+				this.selectors.formWithCaptcha +
+					" .prosopo-procaptcha-convert-pro .prosopo-procaptcha-wp-widget",
+			).should(this.isWidgetPlaced ? "exist" : "not.exist");
+			// The placeholder's text is replaced by the widget.
+			cy.get(this.selectors.formWithCaptcha).should(
+				"not.contain.text",
+				"Procaptcha",
+			);
+			cy.get(
+				this.selectors.formWithCaptcha + " .prosopo-procaptcha-wp-widget",
+			)
+				.should("have.length", 1)
+				.should("be.visible");
+		});
 	}
 
 	// A token can be verified only once, so the next attempt needs a new one.
@@ -75,6 +102,8 @@ class ConvertProForm extends FormTest {
 }
 
 class ConvertProPopupForm extends ConvertProForm {
+	protected isWidgetPlaced: boolean = false;
+
 	protected defineSettings() {
 		super.defineSettings();
 

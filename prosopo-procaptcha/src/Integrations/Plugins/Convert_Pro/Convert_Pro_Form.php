@@ -28,6 +28,8 @@ final class Convert_Pro_Form extends Widget_Integration_Base {
 	const SHORTCODE  = 'cp_popup';
 	const STEP_START = '<div class="cp-popup-content ';
 	const STEP_END   = '</div><!-- .cp-popup-content -->';
+	// Added in the Convert Pro editor with the HTML element, to place the widget within the design.
+	const PLACEHOLDER_CLASS = 'prosopo-procaptcha-convert-pro';
 
 	public function set_hooks( Screen_Detector $screen_detector ): void {
 		// The shortcode prints the design HTML that Convert Pro saves with the design, so it's the only place to change it.
@@ -81,15 +83,25 @@ final class Convert_Pro_Form extends Widget_Integration_Base {
 			false;
 		$step       = $this->get_submit_step( $design_content );
 
-		if ( false === $form_end ||
+		if ( false === $form_start ||
+			false === $form_end ||
 			null === $step ) {
 			return $design_content;
 		}
 
 		$step_classes = $step['classes'];
+		$placeholder  = $this->get_placeholder_content( $design_content, $form_start, $form_end );
+		// Length of the content replaced by the widget: only the placeholder's text.
+		$replaced_length = 0;
 
-		// Inline designs are in the page flow: after the steps, the widget moves the page content down.
-		if ( 1 === preg_match( '/\bcp-(inline|before_after|widget)\b/', $step_classes ) ) {
+		if ( null !== $placeholder ) {
+			// Placed in the editor: sized and positioned like the other fields of the design.
+			// The HTML element's text alignment and line height apply to its content, so they're reset for the widget.
+			$widget_position = $placeholder['start'];
+			$replaced_length = $placeholder['length'];
+			$widget_style    = 'line-height:normal;text-align:left;';
+		} elseif ( 1 === preg_match( '/\bcp-(inline|before_after|widget)\b/', $step_classes ) ) {
+			// Inline designs are in the page flow: after the steps, the widget moves the page content down.
 			$widget_position = $form_end;
 			$widget_style    = 'padding:10px 0;';
 		} else {
@@ -111,7 +123,30 @@ final class Convert_Pro_Form extends Widget_Integration_Base {
 			)
 		);
 
-		return substr_replace( $design_content, $widget_field, $widget_position, 0 );
+		return substr_replace( $design_content, $widget_field, $widget_position, $replaced_length );
+	}
+
+	/**
+	 * The placeholder's content: its text (like 'Procaptcha', to see it in the editor) is replaced by the widget,
+	 * any other content is kept after it.
+	 *
+	 * @return array{start: int, length: int}|null
+	 */
+	protected function get_placeholder_content( string $design_content, int $form_start, int $form_end ): ?array {
+		$form_content = substr( $design_content, $form_start, $form_end - $form_start );
+		$regex        = sprintf(
+			'/<div\b[^>]*\bclass=(["\'])[^"\']*\b%s\b[^"\']*\1[^>]*>([^<]*)/i',
+			preg_quote( self::PLACEHOLDER_CLASS, '/' )
+		);
+
+		if ( 1 !== preg_match( $regex, $form_content, $matches, PREG_OFFSET_CAPTURE ) ) {
+			return null;
+		}
+
+		return array(
+			'length' => strlen( $matches[2][0] ),
+			'start'  => $form_start + $matches[2][1],
+		);
 	}
 
 	/**

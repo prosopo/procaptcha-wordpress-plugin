@@ -4,11 +4,11 @@ Tags: captcha, antispam, spam, gdpr, recaptcha
 Requires at least: 5.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.25.0
+Stable tag: 1.26.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Free, GDPR-compliant CAPTCHA that stops spam bots on WordPress core forms and 21 form plugins, page builders and themes.
+Free, GDPR-compliant CAPTCHA that stops spam bots on WordPress core forms and 22 form plugins, page builders and themes.
 
 == Description ==
 
@@ -27,7 +27,7 @@ Free, GDPR-compliant CAPTCHA that stops spam bots on WordPress core forms and 21
 == Why Use Procaptcha in WordPress? ==
 
 * **Official WordPress Plugin** - Built and maintained by Prosopo.
-* **Multiple Built-In Integrations** - Protects the WordPress core forms and 21 form plugins, page builders and themes. The full list is below.
+* **Multiple Built-In Integrations** - Protects the WordPress core forms and 22 form plugins, page builders and themes. The full list is below.
 * **Multilingual** - Translated into German (DE), Spanish (ES), French (FR), Italian (IT), and Portuguese (PT).
 * **Documentation** - [Plugin documentation](https://docs.prosopo.io/en/wordpress-plugin/) is available to help you get the most out of the plugin.
 
@@ -155,6 +155,10 @@ Please start a thread in the [support forum](https://wordpress.org/support/plugi
 Absolutely! The plugin has a [public GitHub repository](https://github.com/prosopo/procaptcha-wordpress-plugin), and we would be excited to have your contribution 🤝
 
 == Changelog ==
+
+= 1.26.0 (2026-12-03) =
+* Feature: [Convert Pro](https://www.convertpro.net/) integration - the forms in all Convert Pro designs (inline, pop-up, slide-in and the rest) are protected automatically, and submissions are verified before Convert Pro handles them, with or without a mailer connected through the Convert Pro Addon
+* Feature: to place the captcha within a Convert Pro design, add an HTML element in the Convert Pro editor with `<div class="prosopo-procaptcha-convert-pro">Procaptcha</div>`, and size and position it like any other field. Designs without it show the captcha next to the design: below inline forms, and beside pop-ups and slide-ins
 
 = 1.25.0 (2026-11-26) =
 * Feature: match the widget to your site from the General tab - choose its colours (primary, surface, dialog background, text, secondary text, border and error), square or rounded corners, and font. Setting only the primary colour is usually enough, as the widget works out the other shades from it

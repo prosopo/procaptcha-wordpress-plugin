@@ -14,6 +14,8 @@ Free, GDPR-compliant CAPTCHA that stops spam bots on WordPress core forms and 22
 
 [Prosopo Procaptcha](https://prosopo.io/) is a GDPR-compliant CAPTCHA that stops bots submitting your forms. Most visitors see nothing to solve: Procaptcha only shows a challenge to visitors who look like bots.
 
+Need protection beyond the captcha form? See [Prosopo Protect](https://prosopo.io/products/protect/) for site-wide bot protection.
+
 == Key Features of Procaptcha ==
 
 * **Private & GDPR Friendly** - No cookies and no tracking.
